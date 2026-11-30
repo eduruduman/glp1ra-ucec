@@ -19,3 +19,5 @@ pathology_detail.tsv
 TCGA.UCEC.sampleMap_UCEC_clinicalMatrix
 *.probemap
 *.txt
+
+prerank_*/
