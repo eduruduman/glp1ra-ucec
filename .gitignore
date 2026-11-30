@@ -1,0 +1,21 @@
+# Ham ve büyük genomik dosyalar (yerelde kalacak)
+*.gz
+*.tar.gz
+*.xlsx
+*.pdf
+gdc_clinical/
+enrichment_results/
+
+# PyCharm ve Python önbellek dosyaları
+.idea/
+__pycache__/
+*.pyc
+.venv/
+clinical.tsv
+exposure.tsv
+family_history.tsv
+follow_up.tsv
+pathology_detail.tsv
+TCGA.UCEC.sampleMap_UCEC_clinicalMatrix
+*.probemap
+*.txt
