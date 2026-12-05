@@ -27,3 +27,11 @@ gencode.v36.probemap.tsv
 GSEApy_Pathway_Enrichment_All.tsv
 Master_RPPA_Phospho_*.tsv
 TCGA.UCEC.RPPA.tsv.gz
+
+filtered_rnaseq_282_samples.tsv
+gencode.v36.probemap.tsv
+GSEApy_Pathway_Enrichment_All.tsv
+Master_RPPA_Phospho_*.tsv
+TCGA.UCEC.RPPA.tsv.gz
+enrichment_results/
+gseapy_*/
