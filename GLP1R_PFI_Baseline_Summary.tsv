@@ -1,0 +1,2 @@
+Analysis	n_high	events_high	n_low	events_low	p_value	method
+GLP1R_median_split_PFI	139	29	140	17	0.054901756653339025	Log-rank (lifelines)
