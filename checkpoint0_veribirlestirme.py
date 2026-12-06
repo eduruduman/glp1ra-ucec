@@ -167,6 +167,8 @@ probemap = pd.read_csv(probe_file, sep="\t").set_index("id")["gene"].to_dict()
 tpm_log2 = pd.read_csv(PROJECT_DIR / "TCGA-UCEC.star_tpm.tsv.gz", sep="\t", index_col=0)
 tpm_log2.columns = [c[:15] for c in tpm_log2.columns]
 tpm_log2 = tpm_log2.loc[:, ~tpm_log2.columns.duplicated()]
+PSEUDO = 0.001 if tpm_log2.min().min() < -1 else 1.0
+print(f"      TPM matrisi log2(TPM + {PSEUDO}) olarak okunuyor.")
 
 tpm_log2["gene_symbol"] = tpm_log2.index.map(probemap)
 tpm_log2 = tpm_log2.dropna(subset=["gene_symbol"]).drop_duplicates(subset=["gene_symbol"]).set_index("gene_symbol")
@@ -174,7 +176,7 @@ tpm_log2 = tpm_log2.dropna(subset=["gene_symbol"]).drop_duplicates(subset=["gene
 panel_10 = ["GLP1R", "GIPR", "GCGR", "INSR", "IGF1R", "LEPR", "ADIPOR1", "ADIPOR2", "ESR1", "PGR"]
 available_10 = [g for g in panel_10 if g in tpm_log2.index]
 
-tpm_linear = ((2 ** tpm_log2.loc[available_10]) - 0.001).clip(lower=0.0)
+tpm_linear = ((2 ** tpm_log2.loc[available_10]) - PSEUDO).clip(lower=0.0)
 panel_df = np.log2(tpm_linear + 1.0).T
 panel_df.index.name = "sampleID"
 panel_df["GLP1R_detected"] = (tpm_linear.loc["GLP1R"] > 0.01).astype(int)
