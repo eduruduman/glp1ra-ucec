@@ -101,12 +101,13 @@ def compare_groups(df, group_col, val1, val0, label_1, label_0, markers):
     if not res.empty:
         # Benjamini-Hochberg FDR
         n_tests = len(res)
-        order = np.argsort(res["p_value"].values)
-        ranks = np.empty_like(order)
-        ranks[order] = np.arange(1, n_tests + 1)
-        fdr = res["p_value"].values * n_tests / ranks
-        fdr_sorted = np.minimum.accumulate(fdr[order][::-1])[::-1]
-        res["fdr_bh"] = np.clip(fdr_sorted, 0, 1)
+        p = res["p_value"].values
+        order = np.argsort(p)
+        q_sorted = p[order] * n_tests / np.arange(1, n_tests + 1)
+        q_sorted = np.minimum.accumulate(q_sorted[::-1])[::-1]
+        fdr_bh = np.empty(n_tests, dtype=float)
+        fdr_bh[order] = np.clip(q_sorted, 0, 1)   # sirali degerleri orijinal satirlara geri yaz
+        res["fdr_bh"] = fdr_bh
         res = res.sort_values("p_value")
     return res
 
