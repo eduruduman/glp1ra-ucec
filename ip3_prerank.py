@@ -50,7 +50,7 @@ for lib in libraries:
             threads=4,
             min_size=10,
             max_size=500,
-            permutation_num=200,
+            permutation_num=1000,
             outdir=str(PROJECT_DIR / f"prerank_{lib}"),
             seed=42,
             no_plot=True
