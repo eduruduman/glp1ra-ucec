@@ -99,14 +99,14 @@ def compare_groups(df, group_col, val1, val0, label_1, label_0, markers):
         })
     res = pd.DataFrame(rows)
     if not res.empty:
-        # Benjamini-Hochberg FDR
+        # Benjamini-Hochberg FDR (sıralı değerleri orijinal satırlara geri yaz)
         n_tests = len(res)
         p = res["p_value"].values
         order = np.argsort(p)
         q_sorted = p[order] * n_tests / np.arange(1, n_tests + 1)
         q_sorted = np.minimum.accumulate(q_sorted[::-1])[::-1]
         fdr_bh = np.empty(n_tests, dtype=float)
-        fdr_bh[order] = np.clip(q_sorted, 0, 1)   # sirali degerleri orijinal satirlara geri yaz
+        fdr_bh[order] = np.clip(q_sorted, 0, 1)
         res["fdr_bh"] = fdr_bh
         res = res.sort_values("p_value")
     return res
@@ -128,7 +128,7 @@ if "GLP1R_detected" in merged_rppa.columns:
     else:
         print(f"\n[Bilgi] GLP1R_detected grubunda karşılaştırma için yeterli alt grup yok (Pos={n_pos}, Neg={n_neg}).")
         if "GLP1R" in merged_rppa.columns:
-            print("GLP1R (log2[TPM+1]) özeti:", merged_rppa["GLP1R"].describe().to_dict())
+            print("GLP1R özeti:", merged_rppa["GLP1R"].describe().to_dict())
 
 summary_df = pd.concat(all_comp, ignore_index=True)
 summary_df.to_csv(PROJECT_DIR / "RPPA_Phospho_Comparison_Summary.tsv", sep="\t", index=False)
@@ -152,3 +152,4 @@ if not res_bmi.empty:
     plt.close()
     print("      Grafik kaydedildi -> RPPA_Phospho_Profiles.png")
 
+print("\n=== İP 2 RPPA FOSFOPROTEİN ANALİZİ TAMAMLANDI ===")
